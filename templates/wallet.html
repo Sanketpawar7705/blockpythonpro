@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Wallet - Blockchain Explorer</title>
+    <style>body { font-family: Arial; margin: 40px; }</style>
+</head>
+<body>
+    <h1>Wallet: {{ wallet.name }}</h1>
+    <a href="/">← Back to Home</a>
+    <h2>Balance: {{ balance }} coins</h2>
+    <h3>Address: {{ wallet.address }}</h3>
+    <h3>Transaction History:</h3>
+    {% for tx in history %}
+    <div style="border:1px solid #ccc; padding:10px; margin:5px;">
+        <p>{{ tx.sender[:10] }}... → {{ tx.receiver[:10] }}... : {{ tx.amount }}</p>
+    </div>
+    {% endfor %}
+</body>
+</html>

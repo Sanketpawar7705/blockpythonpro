@@ -1,0 +1,6 @@
+# requirements.txt
+# This blockchain implementation uses only standard Python libraries
+# No external dependencies required!
+
+# If you want to use Flask instead of the built-in server, install it:
+# flask==2.3.3

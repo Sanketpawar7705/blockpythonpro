@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Blocks - Blockchain Explorer</title>
+    <style>body { font-family: Arial; margin: 40px; } .block { border: 1px solid #ccc; padding: 15px; margin: 10px; }</style>
+</head>
+<body>
+    <h1>Blocks</h1>
+    <a href="/">← Back to Home</a>
+    {% for block in blocks %}
+    <div class="block">
+        <h3>Block #{{ block.index }}</h3>
+        <p>Hash: {{ block.hash[:20] }}...</p>
+        <p>Previous: {{ block.previous_hash[:20] }}...</p>
+        <p>Transactions: {{ block.transactions|length }}</p>
+        <p>Miner: {{ block.miner[:20] }}...</p>
+    </div>
+    {% endfor %}
+</body>
+</html>

@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Transactions - Blockchain Explorer</title>
+    <style>body { font-family: Arial; margin: 40px; } .tx { border: 1px solid #ccc; padding: 15px; margin: 10px; }</style>
+</head>
+<body>
+    <h1>Transactions</h1>
+    <a href="/">← Back to Home</a>
+    {% for tx in transactions %}
+    <div class="tx">
+        <p>ID: {{ tx.transaction_id[:20] }}...</p>
+        <p>From: {{ tx.sender[:20] }}... → To: {{ tx.receiver[:20] }}...</p>
+        <p>Amount: {{ tx.amount }}</p>
+        <p>Status: {{ tx.status }}</p>
+    </div>
+    {% endfor %}
+</body>
+</html>

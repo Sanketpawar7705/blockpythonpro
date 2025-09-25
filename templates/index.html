@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Blockchain Explorer</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; background: #f5f5f5; }
+        .container { max-width: 1200px; margin: 0 auto; }
+        .card { background: white; border-radius: 10px; padding: 20px; margin: 20px 0; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; }
+        .stat-item { background: #e8f5e8; padding: 15px; border-radius: 8px; text-align: center; }
+        .wallet-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 15px; }
+        .wallet-item { background: #fff3cd; padding: 15px; border-radius: 8px; border-left: 4px solid #ffc107; }
+        .btn { background: #007bff; color: white; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; margin: 5px; }
+        .btn:hover { background: #0056b3; }
+        .btn-success { background: #28a745; }
+        .btn-success:hover { background: #218838; }
+        h1 { color: #2c3e50; }
+        h2 { color: #34495e; border-bottom: 2px solid #ecf0f1; padding-bottom: 10px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>⛓️ Blockchain Explorer</h1>
+        
+        <div class="card">
+            <h2>📊 Blockchain Statistics</h2>
+            <div class="stats-grid">
+                <div class="stat-item"><strong>Blocks:</strong> {{ stats.blocks }}</div>
+                <div class="stat-item"><strong>Transactions:</strong> {{ stats.transactions }}</div>
+                <div class="stat-item"><strong>Pending TXs:</strong> {{ stats.pending_transactions }}</div>
+                <div class="stat-item"><strong>Difficulty:</strong> {{ stats.difficulty }}</div>
+                <div class="stat-item"><strong>Hashrate:</strong> {{ "%.2f"|format(stats.network_hashrate) }} H/s</div>
+                <div class="stat-item"><strong>Total Size:</strong> {{ stats.total_size }} bytes</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>👛 Wallets</h2>
+            <div class="wallet-grid">
+                {% for name, wallet in wallets.items() %}
+                <div class="wallet-item">
+                    <strong>{{ name|title }}</strong><br>
+                    Address: {{ wallet.address }}<br>
+                    Balance: {{ blockchain.get_balance(wallet.address) }} coins
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>⚡ Actions</h2>
+            <button class="btn" onclick="mineBlock()">⛏️ Mine Block</button>
+            <button class="btn btn-success" onclick="createTransaction()">💸 Create Transaction</button>
+            <button class="btn" onclick="window.location.href='/blocks'">📦 View Blocks</button>
+            <button class="btn" onclick="window.location.href='/transactions'">💳 View Transactions</button>
+        </div>
+    </div>
+
+    <script>
+        async function mineBlock() {
+            const response = await fetch('/api/mine', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ miner: "{{ wallets['miner'].address }}" })
+            });
+            if (response.ok) {
+                alert('✅ Block mined successfully!');
+                location.reload();
+            } else {
+                alert('❌ Failed to mine block');
+            }
+        }
+
+        async function createTransaction() {
+            const response = await fetch('/api/transactions/new', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    sender: "{{ wallets['alice'].address }}",
+                    receiver: "{{ wallets['bob'].address }}",
+                    amount: Math.floor(Math.random() * 20) + 1
+                })
+            });
+            if (response.ok) {
+                alert('✅ Transaction created successfully!');
+                location.reload();
+            } else {
+                alert('❌ Failed to create transaction');
+            }
+        }
+    </script>
+</body>
+</html>
